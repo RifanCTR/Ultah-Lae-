@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Edelweis Abadi — Anaphalis javanica</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="not-loaded">
+  <div class="entry-flash" id="entry-flash" aria-hidden="true"></div>
+
+  <!-- Layer langit dinamis: berubah halus dari langit siang/senja (atas) ke malam berbintang (bawah) saat di-scroll -->
+  <div class="sky-backdrop" id="sky-backdrop" aria-hidden="true">
+    <div class="sky-backdrop__day"></div>
+    <div class="sky-backdrop__dusk" id="sky-dusk"></div>
+    <div class="sky-backdrop__night" id="sky-night"></div>
+  </div>
+
+  <!-- Bagian 0 (Paling Atas): Phone Flip Clock 23:59:55 -> 00:00:00 + Auto-scroll smooth ke foto saat 00:00:00 -->
+  <section class="clock-stage snap-frame" id="clock-stage" aria-label="Hitung mundur menuju ulang tahun">
+    <div class="clock-wrap">
+      <div class="clock-typo">
+        <span class="clock-typo__tag">MIDNIGHT EDITION • 21</span>
+        <h1 class="clock-typo__title">Satu Detik Menuju <span>Dua Puluh Satu</span></h1>
+      </div>
+
+      <!-- Bezel HP horizontal ala flip clock -->
+      <div class="phone-clock-frame" role="group" aria-label="Jam HP flip clock">
+        <div class="phone-clock-notch" aria-hidden="true"></div>
+        <div class="flip-clock" id="flip-clock" aria-live="polite">
+          <div class="flip-group">
+            <div class="flip-card"><span id="clk-h1">2</span></div>
+            <div class="flip-card"><span id="clk-h2">3</span></div>
+          </div>
+          <span class="flip-colon">:</span>
+          <div class="flip-group">
+            <div class="flip-card"><span id="clk-m1">5</span></div>
+            <div class="flip-card"><span id="clk-m2">9</span></div>
+          </div>
+          <span class="flip-colon">:</span>
+          <div class="flip-group">
+            <div class="flip-card"><span id="clk-s1">5</span></div>
+            <div class="flip-card"><span id="clk-s2">5</span></div>
+          </div>
+        </div>
+        <p class="clock-sub" id="clock-sub">- happy birthday to Lae -</p>
+      </div>
+
+      <p class="clock-hint" id="clock-hint">Boleh di-scroll sekarang—atau tunggu 00:00:00 biar otomatis turun ke foto</p>
+      
+    </div>
+  </section>
+
+  <!-- Bagian 1 (Atas): Papan Besi Kotak (Wire Grid) Lengkap + Lampu Tumblr + Musik Strip + Tanaman -->
+  <section class="top-stage snap-frame" id="top-stage" aria-label="Papan besi kotak polaroid dan typography">
+    <div class="top-stage__wrap">
+      <!-- Washi tape dekoratif di atas kartu -->
+      <span class="card-washi card-washi--tl" aria-hidden="true"></span>
+      <span class="card-washi card-washi--tr" aria-hidden="true"></span>
+
+      <p class="typo-kicker" id="top-badge"></p>
+      <h2 class="typo-hero" id="top-heading"></h2>
+      <p class="typo-sub" id="top-text"></p>
+
+      <button type="button" class="mini-player spotify-popup" id="mini-player" aria-label="Putar atau jeda musik Monokrom">
+        <span class="spotify-popup__art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="#1DB954" aria-hidden="true">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+        </span>
+        <span class="mini-player__info spotify-popup__info">
+          <span class="mini-player__title spotify-popup__title">Monokrom</span>
+          <span class="mini-player__state spotify-popup__state" id="mini-player-state">Sedang diputar</span>
+        </span>
+        <span class="mini-player__bars spotify-popup__bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+      </button>
+
+      <!-- Papan Besi Kotak (Wire Grid Wall Board) -->
+      <div class="wire-board-shell">
+        <!-- Untaian lampu hangat (string lights) di bagian atas papan -->
+        <div class="string-lights" aria-hidden="true">
+          <svg class="string-lights__wire" viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,10 Q100,38 200,20 T400,14" fill="none" stroke="#24201d" stroke-width="2" />
+          </svg>
+          <span class="bulb" style="left: 8%; top: 18px;"></span>
+          <span class="bulb" style="left: 22%; top: 28px;"></span>
+          <span class="bulb" style="left: 38%; top: 29px;"></span>
+          <span class="bulb" style="left: 55%; top: 23px;"></span>
+          <span class="bulb" style="left: 73%; top: 19px;"></span>
+          <span class="bulb" style="left: 90%; top: 17px;"></span>
+        </div>
+
+        <div class="photo-board wire-grid" id="photo-board" aria-label="Papan besi kotak berisi 7 foto kenangan">
+          <!-- Kertas bergaris & catatan kecil dekoratif -->
+          <div class="lined-paper lined-paper--left" aria-hidden="true">
+            <span class="paper-note-text">for lae<br>vol. 21</span>
+          </div>
+          <div class="lined-paper lined-paper--right" aria-hidden="true">
+            <span class="paper-note-text">still the<br>same smile</span>
+          </div>
+
+          <!-- Tiket / Stamp vintage pengisi ruang kosong -->
+          <div class="board-ticket" aria-hidden="true">
+            <span class="board-ticket__top">SPECIAL</span>
+            <span class="board-ticket__num">NO. 21</span>
+            <span class="board-ticket__sub">DEC 2026</span>
+          </div>
+
+          <!-- Kartu kecil kupon ucapan di kiri bawah atas foto 5 -->
+          <div class="board-stamp" aria-hidden="true">
+            <span>21</span>
+            <small>yrs</small>
+          </div>
+
+          <!-- Sticky note kuning kiri, tengah atas kecil, & kanan -->
+          <div class="sticky-note sticky-note--left" aria-hidden="true">
+            <span class="sticky-text">keep<br>going</span>
+          </div>
+          <div class="sticky-note sticky-note--pink" aria-hidden="true">
+            <span class="sticky-text">good<br>vibes</span>
+          </div>
+          <div class="sticky-note sticky-note--right" aria-hidden="true">
+            <span class="sticky-text">happy<br>21st</span>
+          </div>
+
+          <!-- 7 Polaroid dijepit jepitan kayu + catatan kertas mini -->
+          <figure class="board-photo bp-1" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--tl" aria-hidden="true">malam</span>
+            <div class="board-photo__frame">
+              <img src="img/foto1.jpeg" alt="Foto 1" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Taman</figcaption>
+          </figure>
+
+          <figure class="board-photo bp-2" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--tr" aria-hidden="true">seru</span>
+            <div class="board-photo__frame">
+              <img src="img/foto2.jpeg" alt="Foto 2" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Cerita</figcaption>
+          </figure>
+
+          <figure class="board-photo bp-3" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--br-up" aria-hidden="true">pelan</span>
+            <div class="board-photo__frame">
+              <img src="img/foto3.jpeg" alt="Foto 3" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Mirror</figcaption>
+          </figure>
+
+          <figure class="board-photo bp-4" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--tl" aria-hidden="true">kece</span>
+            <div class="board-photo__frame">
+              <img src="img/foto4.jpeg" alt="Foto 4" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Belakang</figcaption>
+          </figure>
+
+          <figure class="board-photo bp-5" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--tr" aria-hidden="true">jalan</span>
+            <div class="board-photo__frame">
+              <img src="img/foto5.jpeg" alt="Foto 5" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Jalan</figcaption>
+          </figure>
+
+          <figure class="board-photo board-photo--featured bp-6" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--center" aria-hidden="true">dari kecil sampai 21</span>
+            <div class="board-photo__frame">
+              <img src="img/foto6.jpeg" alt="Foto 6" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Lighting</figcaption>
+          </figure>
+
+          <figure class="board-photo bp-7" style="--reveal: 1;">
+            <span class="board-photo__clip" aria-hidden="true"></span>
+            <span class="mini-note mini-note--bl" aria-hidden="true">bangga</span>
+            <div class="board-photo__frame">
+              <img src="img/foto7.jpeg" alt="Foto 7" class="board-photo__img" />
+            </div>
+            <figcaption class="board-photo__cap">Hari Ini</figcaption>
+          </figure>
+        </div>
+
+        <!-- Tanaman daun hijau di bawah papan biar makin hidup & hangat -->
+        <div class="board-plant" aria-hidden="true">
+          <svg viewBox="0 0 220 96" width="168" height="72" fill="none">
+            <path d="M110 92 C110 62 72 44 46 40 C60 66 84 82 110 92Z" fill="#3a7d44" stroke="#234f29" stroke-width="2"/>
+            <path d="M110 92 C110 62 148 44 174 40 C160 66 136 82 110 92Z" fill="#3a7d44" stroke="#234f29" stroke-width="2"/>
+            <path d="M110 92 C104 54 78 24 68 12 C62 34 78 66 110 92Z" fill="#4f9d57" stroke="#234f29" stroke-width="2"/>
+            <path d="M110 92 C116 54 142 24 152 12 C158 34 142 66 110 92Z" fill="#4f9d57" stroke="#234f29" stroke-width="2"/>
+            <path d="M110 92 C98 52 98 18 110 4 C122 18 122 52 110 92Z" fill="#63b36a" stroke="#234f29" stroke-width="2"/>
+            <path d="M110 90 L110 18" stroke="#234f29" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M110 90 L72 24" stroke="#234f29" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M110 90 L148 24" stroke="#234f29" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M110 90 L56 48" stroke="#234f29" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M110 90 L164 48" stroke="#234f29" stroke-width="1.3" stroke-linecap="round"/>
+            <rect x="82" y="84" width="56" height="10" rx="4" fill="#c87d4f" stroke="#7c4727" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="board-footer-note">Terlihat sederhana namun hanya ini yang aku bisa kasih ke kamu hehehe</p>
+
+      
+    </div>
+  </section>
+
+<!-- Bagian 2 (Tengah-Bawah): Kue Ulang Tahun 21 + Animasi Api + Tap 3x untuk Tiup Lilin -->
+  <section class="cake-stage snap-frame" id="cake-stage" aria-label="Kue ulang tahun dan tiup lilin">
+    <div class="cake-wrap">
+      <p class="cake-kicker">MAKE A WISH</p>
+      <h2 class="cake-title" id="cake-title">Tiup Lilinnya Dulu Donggg</h2>
+
+      <button type="button" class="cake-btn" id="cake-btn" aria-label="Ketuk kue tiga kali untuk meniup lilin">
+        <div class="cake-glow" id="cake-glow" aria-hidden="true"></div>
+        <div class="cake-visual" id="cake-visual">
+          <!-- 3 Lilin dengan animasi api SVG/CSS -->
+          <div class="candles" aria-hidden="true">
+            <div class="candle">
+              <span class="flame" data-candle="0"></span>
+              <span class="smoke" data-smoke="0"></span>
+              <span class="wick"></span>
+              <span class="candle-body"></span>
+            </div>
+            <div class="candle candle--mid">
+              <span class="flame" data-candle="1"></span>
+              <span class="smoke" data-smoke="1"></span>
+              <span class="wick"></span>
+              <span class="candle-body"></span>
+            </div>
+            <div class="candle">
+              <span class="flame" data-candle="2"></span>
+              <span class="smoke" data-smoke="2"></span>
+              <span class="wick"></span>
+              <span class="candle-body"></span>
+            </div>
+          </div>
+
+          <!-- Kue minimalis krem-cokelat bertuliskan 21 -->
+          <div class="cake-top-icing" aria-hidden="true"></div>
+          <div class="cake-body" aria-hidden="true">
+            <span class="cake-drip d1"></span>
+            <span class="cake-drip d2"></span>
+            <span class="cake-drip d3"></span>
+            <span class="cake-drip d4"></span>
+            <span class="cake-num">21</span>
+          </div>
+          <div class="cake-plate" aria-hidden="true"></div>
+        </div>
+      </button>
+
+      <p class="cake-hint" id="cake-hint">Tap 3x pada kue untuk tiup lilin</p>
+      <div class="cake-dots" id="cake-dots" aria-hidden="true">
+        <span class="cake-dot"></span>
+        <span class="cake-dot"></span>
+        <span class="cake-dot"></span>
+      </div>
+
+      
+    </div>
+  </section>
+  <!-- Transisi balon SVG ala balloons.js: kubah mengkilap + simpul + tali melengkung -->
+  <div class="balloon-transition" id="balloon-transition" aria-hidden="true"></div>
+
+<!-- Bagian 2 (Bawah): Malam berbintang + buket edelweis + polaroid & kertas ucapan -->
+  <section class="night-stage snap-frame" id="night-stage" aria-label="Buket edelweis malam hari">
+    <header class="hero" id="night-hero">
+      <h1 class="title" id="title" aria-live="polite"></h1>
+      <p class="caption" id="caption">Bungaa untuk lae</p>
+    </header>
+
+    <canvas id="edelweis-canvas" aria-label="Animasi buket bunga edelweis dengan polaroid dan kertas ucapan yang digantung tali dari pita ikatan"></canvas>
+
+    <!-- Polaroid & kertas ucapan digantung pakai tali rami dari simpul pita buket -->
+    <section class="bouquet-attach" id="bouquet-attach" aria-label="Polaroid dan kertas ucapan yang tergantung pada ikatan buket">
+      <figure class="polaroid" id="polaroid-card">
+        <span class="tag-eyelet" id="polaroid-eyelet" aria-hidden="true"></span>
+        <div class="polaroid__frame">
+          <img src="img/lae.jpeg" alt="Foto kenangan" class="polaroid__img" id="polaroid-img" />
+          <div class="polaroid__placeholder" id="polaroid-placeholder">
+            <span class="polaroid__filename">img/lae.jpeg</span>
+          </div>
+        </div>
+        <figcaption class="polaroid__note">edelweis</figcaption>
+      </figure>
+
+      <article class="note-paper" id="note-paper" aria-label="Kertas catatan buket">
+        <span class="tag-eyelet tag-eyelet--note" id="note-eyelet" aria-hidden="true"></span>
+        <p class="note-paper__to" id="note-to"></p>
+        <p class="note-paper__body" id="note-body"></p>
+        <p class="note-paper__from" id="note-from"></p>
+      </article>
+    </section>
+  </section>
+
+
+    <!-- Bagian Closing: Kertas Note Buku Bergaris (bisa diedit) -->
+  <section class="closing-stage snap-frame" id="closing-stage" aria-label="Catatan Ulang Tahun untuk Lae">
+    <div class="closing-note-wrap">
+      <div class="notebook-paper">
+        <div class="notebook-content" aria-label="Tulis atau edit catatan untuk Lae">Selamat ulang tahun yang ke-21, Lae.
+
+Semoga di umur baru ini kamu selalu diberi kesehatan, langkah yang ringan, dan hati yang hangat meski hari-hari kadang terasa dingin.
+
+Maaf aku telat ngucapin karna ada kesalahan dari aku tapi bukan brarti aku lupa.
+
+Selamat ulang tahun yang ke 21 yapss cantik banyak pelajaran yang bisa kamu petik di tahun ini, semoga kamu jadi orang yang lebih baik, sabar dan bisa jadi lebih baik dari sebelumnya.
+
+kalo kamu mikir aku lupa nggak kok aku udah siapin ini dari tanggal 15 karna aku mau buat suatu hal yang beda dan ternyata ada masalah and semoga kamu bisa maafin aku dan semoga di bulan kelahiran kamu ini banyak sisi baiknya yaa walau aku baru kenal kamu tapi aku yakin di tahun ini pasti banyak hal berat yang berhasil kamu lewatin kamu keren.
+
+Sekali lagi selamat ulang tahun yapss cantik jadi anak yang baik dan selalu nurut sama orang tua, dan kamu keren udah jadi kakak yang baik buat ade kamu aku bangga banget bisa kenal kamu, kamu tipe cewe yang gak bisa di temuin di belahan manapun semisal pun ada pasti itu beda semoga hari ini acaranya lancar dan mungkin itu aja yang mau aku sampaikan makaciwww
+
+— dari Rifan</div>
+      </div>
+      <p class="notebook-hint">Klik kertas note di atas kalau mau edit tulisannya.</p>
+    </div>
+  </section>
+
+    <audio id="ultah-audio" src="ultah.mp3" loop preload="auto"></audio>
+  <script>
+    (function () {
+      var audio = document.getElementById("ultah-audio");
+      if (!audio) return;
+      var __allowPause = false;
+      var __origPause = audio.pause.bind(audio);
+      audio.pause = function () {
+        if (!__allowPause) return;
+        return __origPause();
+      };
+
+      var hasRestoredOnce = false;
+      function startNow() {
+        // Kalau lagu sudah jalan, jangan sentuh currentTime sama sekali!
+        if (!audio.paused && audio.currentTime > 0) return;
+
+        if (!hasRestoredOnce) {
+          hasRestoredOnce = true;
+          try {
+            var savedTime = parseFloat(sessionStorage.getItem("lae_music_time") || "0");
+            if (savedTime > 0 && isFinite(savedTime) && audio.readyState >= 1 && audio.currentTime < 0.5) {
+              audio.currentTime = savedTime;
+            }
+          } catch (e) {}
+        }
+        var p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {});
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var shouldPlay = params.get("play") === "1" || sessionStorage.getItem("lae_music_started") === "1";
+      if (shouldPlay) {
+        startNow();
+        audio.addEventListener("canplay", startNow, { once: true });
+        document.addEventListener("DOMContentLoaded", startNow, { once: true });
+      }
+      window.addEventListener("pointerdown", function () { if (audio.paused) startNow(); }, { once: true });
+      window.addEventListener("touchstart", function () { if (audio.paused) startNow(); }, { once: true, passive: true });
+
+      var miniPlayer = document.getElementById("mini-player");
+      var miniState = document.getElementById("mini-player-state");
+      function syncPlayerUI() {
+        if (!miniPlayer || !miniState) return;
+        var paused = audio.paused;
+        miniPlayer.classList.toggle("is-paused", paused);
+        miniState.textContent = paused ? "Ketuk untuk putar" : "Sedang diputar";
+      }
+      audio.addEventListener("play", syncPlayerUI);
+      audio.addEventListener("pause", syncPlayerUI);
+      if (miniPlayer) {
+        miniPlayer.addEventListener("click", function () {
+          if (audio.paused) {
+            startNow();
+          } else {
+            __allowPause = true; audio.pause(); __allowPause = false;
+          }
+          syncPlayerUI();
+
+      var photoBoard = document.getElementById("photo-board");
+      if (photoBoard) {
+        photoBoard.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (audio.paused && shouldPlay) {
+            startNow();
+          }
+        }, true);
+      }
+    
+        });
+      }
+      syncPlayerUI();
+    })();
+  </script>
+  
+  <script>
+    (function () {
+      // Soft reveal for story + closing (IntersectionObserver, no stiff jumps)
+      var targets = document.querySelectorAll(".closing-stage");
+      if (!targets.length || !("IntersectionObserver" in window)) {
+        targets.forEach(function (el) { el.classList.add("is-inview"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+          }
+        });
+      }, { threshold: 0.28, rootMargin: "0px 0px -8% 0px" });
+      targets.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Entry flash: silau → redup saat datang dari lock screen
+      var flash = document.getElementById("entry-flash");
+      if (!flash) return;
+      var params = new URLSearchParams(window.location.search);
+      var fromFlash = params.get("flash") === "1";
+      try {
+        if (sessionStorage.getItem("lae_flash_in") === "1") {
+          fromFlash = true;
+          sessionStorage.removeItem("lae_flash_in");
+        }
+      } catch (e) {}
+
+      if (!fromFlash) {
+        flash.remove();
+        return;
+      }
+
+      flash.classList.add("is-hold");
+      // Force paint putih dulu
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          flash.classList.remove("is-hold");
+          flash.classList.add("is-fade");
+          setTimeout(function () {
+            flash.remove();
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var h1 = document.getElementById("clk-h1");
+      var h2 = document.getElementById("clk-h2");
+      var m1 = document.getElementById("clk-m1");
+      var m2 = document.getElementById("clk-m2");
+      var s1 = document.getElementById("clk-s1");
+      var s2 = document.getElementById("clk-s2");
+      var kicker = document.getElementById("clock-kicker");
+      var sub = document.getElementById("clock-sub");
+      var hint = document.getElementById("clock-hint");
+      var unlockBtn = document.getElementById("clock-unlock-btn");
+
+      // Mulai dari 23:59:55 (86395 detik)
+      var totalSec = 23 * 3600 + 59 * 60 + 55;
+      var unlocked = false;
+      var autoScrolled = false;
+      var userScrolledManually = false;
+
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+
+      window.addEventListener("wheel", function () {
+        userScrolledManually = true;
+      }, { passive: true });
+      window.addEventListener("touchmove", function () {
+        userScrolledManually = true;
+      }, { passive: true });
+
+      function setDigit(el, val) {
+        if (!el || el.textContent === val) return;
+        el.textContent = val;
+        var card = el.parentElement;
+        if (card) {
+          card.classList.remove("is-ticking");
+          void card.offsetWidth;
+          card.classList.add("is-ticking");
+        }
+      }
+
+      function renderClock(sec) {
+        var mod = sec % 86400;
+        var hh = String(Math.floor(mod / 3600)).padStart(2, "0");
+        var mm = String(Math.floor((mod % 3600) / 60)).padStart(2, "0");
+        var ss = String(mod % 60).padStart(2, "0");
+        setDigit(h1, hh[0]);
+        setDigit(h2, hh[1]);
+        setDigit(m1, mm[0]);
+        setDigit(m2, mm[1]);
+        setDigit(s1, ss[0]);
+        setDigit(s2, ss[1]);
+      }
+
+      function smoothScrollToPhotos() {
+        var target = document.getElementById("top-stage");
+        if (!target) return;
+        var startY = window.scrollY || window.pageYOffset || 0;
+        var endY = target.getBoundingClientRect().top + startY - 12;
+        var duration = 1250;
+        var startTime = null;
+
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var p = Math.min((ts - startTime) / duration, 1);
+          var ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          window.scrollTo(0, startY + (endY - startY) * ease);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function triggerMidnight() {
+        if (unlocked) return;
+        unlocked = true;
+        window.__laeMidnightReached = true;
+        window.dispatchEvent(new CustomEvent("lae:midnight"));
+        if (sub) sub.classList.add("is-show");
+        if (hint) hint.textContent = "00:00:00 — membuka cerita foto untuk Lae...";
+        if (unlockBtn) unlockBtn.classList.add("is-ready");
+
+        if (!autoScrolled && !userScrolledManually && window.scrollY < 160) {
+          autoScrolled = true;
+          setTimeout(smoothScrollToPhotos, 420);
+        }
+      }
+
+      renderClock(totalSec);
+
+      setInterval(function () {
+        totalSec += 1;
+        renderClock(totalSec);
+        if (totalSec >= 86400 && !unlocked) {
+          triggerMidnight();
+        }
+      }, 1000);
+    })();
+  </script>
+  <script>
+    (function () {
+      // === Tap 3x untuk tiup lilin ===
+      var cakeBtn = document.getElementById("cake-btn");
+      var cakeHint = document.getElementById("cake-hint");
+      var cakeTitle = document.getElementById("cake-title");
+      var cakeGlow = document.getElementById("cake-glow");
+      var cakeNextBtn = document.getElementById("cake-next-btn");
+      var dots = Array.from(document.querySelectorAll(".cake-dot"));
+      var flames = Array.from(document.querySelectorAll(".flame"));
+      var smokes = Array.from(document.querySelectorAll(".smoke"));
+      var taps = 0;
+
+      if (cakeBtn) {
+        cakeBtn.addEventListener("click", function () {
+          if (taps >= 3) return;
+          taps += 1;
+
+          if (dots[taps - 1]) dots[taps - 1].classList.add("is-on");
+
+          // Hembusan kecil: goyangkan semua api yang masih nyala
+          flames.forEach(function (fl) {
+            fl.classList.remove("is-wind");
+            void fl.offsetWidth;
+            fl.classList.add("is-wind");
+          });
+
+          // Matikan 1 lilin per tap (urutan: kiri, kanan, tengah)
+          var order = [0, 2, 1];
+          var idx = order[taps - 1];
+          if (flames[idx]) flames[idx].classList.add("is-out");
+          if (smokes[idx]) {
+            smokes[idx].classList.remove("is-puff");
+            void smokes[idx].offsetWidth;
+            smokes[idx].classList.add("is-puff");
+          }
+
+          if (taps === 1) {
+            cakeHint.textContent = "Sekali lagi... ";
+          } else if (taps === 2) {
+            cakeHint.textContent = "Satu tiupan lagi!";
+          } else if (taps >= 3) {
+            cakeTitle.textContent = "Semoga Semua Doamu Terkabul yapss";
+            cakeHint.textContent = "Yeyyy lilinnya sudah ditiuppp";
+            if (cakeGlow) cakeGlow.classList.add("is-dim");
+            if (cakeNextBtn) cakeNextBtn.classList.add("is-ready");
+          }
+        });
+      }
+
+      // === Smooth motion blur + focus reveal saat scroll antar frame ===
+      var frames = Array.from(document.querySelectorAll(".snap-frame"));
+      var lastY = window.scrollY || 0;
+      var blurTimer = null;
+
+      function updateFrameFocus() {
+        var vh = window.innerHeight || 1;
+        frames.forEach(function (sec) {
+          var rect = sec.getBoundingClientRect();
+          var centerDist = Math.abs((rect.top + rect.height * 0.5) - vh * 0.5);
+          var ratio = Math.min(centerDist / (vh * 0.72), 1);
+          var op = 1 - ratio * 0.55;
+          var sc = 1 - ratio * 0.035;
+          sec.style.setProperty("--frame-opacity", op.toFixed(3));
+          sec.style.setProperty("--frame-scale", sc.toFixed(3));
+        });
+      }
+
+      function onScrollBlur() {
+        var nowY = window.scrollY || 0;
+        var speed = Math.min(Math.abs(nowY - lastY), 60);
+        lastY = nowY;
+        var blurPx = Math.min(speed * 0.085, 4.5);
+        document.documentElement.style.setProperty("--scroll-blur", blurPx.toFixed(2) + "px");
+        updateFrameFocus();
+
+        if (blurTimer) clearTimeout(blurTimer);
+        blurTimer = setTimeout(function () {
+          document.documentElement.style.setProperty("--scroll-blur", "0px");
+        }, 90);
+      }
+
+      window.addEventListener("scroll", onScrollBlur, { passive: true });
+      window.addEventListener("resize", updateFrameFocus);
+      updateFrameFocus();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var photos = Array.from(document.querySelectorAll(".photo-board .board-photo"));
+      var topStage = document.getElementById("top-stage");
+      var cakeStage = document.getElementById("cake-stage");
+      var nightStage = document.getElementById("night-stage");
+      var balloonLayer = document.getElementById("balloon-transition");
+
+      var PALETTE = [
+        { color: "#e63946", light: "#ff9aa2" },
+        { color: "#f77f00", light: "#ffd166" },
+        { color: "#fcbf49", light: "#fff3b0" },
+        { color: "#2a9d8f", light: "#80ed99" },
+        { color: "#219ebc", light: "#90e0ef" },
+        { color: "#7209b7", light: "#e0aaff" },
+        { color: "#f72585", light: "#ff85c0" },
+        { color: "#43aa8b", light: "#b7e4c7" },
+        { color: "#f3722c", light: "#ffba8f" }
+      ];
+
+      var balloons = [];
+
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function createBalloonSvg(pal, widthPx, heightPx) {
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 233 420");
+        svg.setAttribute("width", String(widthPx));
+        svg.setAttribute("height", String(heightPx));
+        svg.style.overflow = "visible";
+
+        var defs = document.createElementNS(ns, "defs");
+        var gradId = "bg-" + Math.random().toString(36).slice(2, 9);
+        var grad = document.createElementNS(ns, "radialGradient");
+        grad.setAttribute("id", gradId);
+        grad.setAttribute("cx", "34%");
+        grad.setAttribute("cy", "26%");
+        grad.setAttribute("r", "70%");
+
+        var s1 = document.createElementNS(ns, "stop");
+        s1.setAttribute("offset", "0%");
+        s1.setAttribute("stop-color", pal.light);
+        var s2 = document.createElementNS(ns, "stop");
+        s2.setAttribute("offset", "48%");
+        s2.setAttribute("stop-color", pal.color);
+        var s3 = document.createElementNS(ns, "stop");
+        s3.setAttribute("offset", "100%");
+        s3.setAttribute("stop-color", "#1a1423");
+        s3.setAttribute("stop-opacity", "0.78");
+
+        grad.appendChild(s1);
+        grad.appendChild(s2);
+        grad.appendChild(s3);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        // Tali melengkung sedikit acak
+        var c1 = Math.round(rand(82, 118));
+        var c2 = Math.round(rand(118, 152));
+        var stringPath = document.createElementNS(ns, "path");
+        stringPath.setAttribute("d", "M116.5,246 C" + c1 + ",296 " + c2 + ",342 " + Math.round(rand(102, 130)) + ",412");
+        stringPath.setAttribute("fill", "none");
+        stringPath.setAttribute("stroke", "rgba(255,248,232,0.58)");
+        stringPath.setAttribute("stroke-width", "5");
+        stringPath.setAttribute("stroke-linecap", "round");
+        svg.appendChild(stringPath);
+
+        // Simpul
+        var knot = document.createElementNS(ns, "polygon");
+        knot.setAttribute("points", "102,248 131,248 116.5,226");
+        knot.setAttribute("fill", pal.color);
+        svg.appendChild(knot);
+
+        // Badan balon
+        var body = document.createElementNS(ns, "path");
+        body.setAttribute("d", "M116.5,12 C50,12 12,64 12,126 C12,188 66,222 116.5,234 C167,222 221,188 221,126 C221,64 183,12 116.5,12 Z");
+        body.setAttribute("fill", "url(#" + gradId + ")");
+        svg.appendChild(body);
+
+        // Kilau oval
+        var gloss = document.createElementNS(ns, "ellipse");
+        gloss.setAttribute("cx", "76");
+        gloss.setAttribute("cy", "76");
+        gloss.setAttribute("rx", "22");
+        gloss.setAttribute("ry", "40");
+        gloss.setAttribute("transform", "rotate(-24 76 76)");
+        gloss.setAttribute("fill", "rgba(255,255,255,0.34)");
+        svg.appendChild(gloss);
+
+        return svg;
+      }
+
+      function initBalloons() {
+        if (!balloonLayer) return;
+        balloonLayer.innerHTML = "";
+        balloons = [];
+        var vw = window.innerWidth || 390;
+        var count = vw < 520 ? 18 : 26;
+
+        for (var i = 0; i < count; i++) {
+          var pal = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+          var baseW = vw < 520 ? 104 : 138;
+          var scale = rand(0.76, 1.24); // ukuran sedang - besar acak
+          var w = Math.round(baseW * scale);
+          var h = Math.round(w * 1.8);
+
+          var el = document.createElement("div");
+          el.className = "bjs-balloon bjs-transition";
+          el.style.width = w + "px";
+          el.style.height = h + "px";
+          el.appendChild(createBalloonSvg(pal, w, h));
+          balloonLayer.appendChild(el);
+
+          // Posisi awal & arah terbang benar-benar acak/mencar
+          var startX = rand(-w * 0.35, vw - w * 0.65);
+          var driftX = rand(-vw * 0.42, vw * 0.42); // mencar ke kiri/kanan saat naik
+          var startDelay = rand(0, 0.34);
+          var speedMult = rand(0.88, 1.42);
+          var swayAmp = rand(18, 52);
+          var swayFreq = rand(1.1, 2.8);
+          var rotBase = rand(-18, 18);
+          var rotAmp = rand(10, 26);
+          var blurDepth = rand(1.2, 4.2); // motion blur lembut per balon
+
+          balloons.push({
+            el: el,
+            startX: startX,
+            driftX: driftX,
+            startDelay: startDelay,
+            speedMult: speedMult,
+            swayAmp: swayAmp,
+            swayFreq: swayFreq,
+            rotBase: rotBase,
+            rotAmp: rotAmp,
+            blurDepth: blurDepth,
+            phase: rand(0, Math.PI * 2),
+            w: w,
+            h: h,
+            yOffset: rand(0, 160)
+          });
+        }
+      }
+
+      // === Foto abu-abu -> berwarna 1 per 1 setelah 00:00:00 & saat di area foto ===
+      var colorSequenceStarted = false;
+      var colorTimerIds = [];
+
+      function startPhotoColorSequence() {
+        if (colorSequenceStarted || !photos.length) return;
+        colorSequenceStarted = true;
+        photos.forEach(function (card, idx) {
+          var id = setTimeout(function () {
+            card.classList.add("is-colored");
+          }, 220 + idx * 360);
+          colorTimerIds.push(id);
+        });
+      }
+
+      function checkPhotoColorTrigger() {
+        if (colorSequenceStarted || !topStage) return;
+        var vh = window.innerHeight || 1;
+        var topRect = topStage.getBoundingClientRect();
+        var isNearPhotos = topRect.top < vh * 0.68 && topRect.bottom > vh * 0.15;
+        if (window.__laeMidnightReached && isNearPhotos) {
+          startPhotoColorSequence();
+        }
+      }
+
+      window.addEventListener("lae:midnight", checkPhotoColorTrigger);
+
+      var lastProg = 0;
+      var blurResetTimer = null;
+
+      function updateBalloonsAndPhotos() {
+        checkPhotoColorTrigger();
+
+        if (!cakeStage || !nightStage || !balloonLayer) return;
+        var vh = window.innerHeight || 1;
+        var cakeRect = cakeStage.getBoundingClientRect();
+        var nightRect = nightStage.getBoundingClientRect();
+
+        var totalDist = Math.max(vh * 0.95, 1);
+        var rawProg = (vh - nightRect.top) / totalDist;
+        var t = Math.max(0, Math.min(1, rawProg));
+
+        var inTransition = t > 0.015 && t < 0.97 && cakeRect.bottom > -vh * 0.25;
+        balloonLayer.classList.toggle("is-active", inTransition);
+
+        if (!inTransition) {
+          balloonLayer.style.opacity = "0";
+          balloonLayer.style.setProperty("--balloon-blur", "0px");
+          lastProg = t;
+          return;
+        }
+
+        // Fade-in cepat saat mulai scroll, fade-out halus saat hampir sampai bunga
+        var alpha = 1;
+        if (t < 0.12) alpha = t / 0.12;
+        else if (t > 0.80) alpha = (0.97 - t) / 0.17;
+        balloonLayer.style.opacity = Math.max(0, Math.min(1, alpha)).toFixed(3);
+
+        // Motion blur dinamis mengikuti kecepatan scroll + dasar gerak lembut
+        var delta = Math.abs(t - lastProg);
+        lastProg = t;
+        var scrollBlur = Math.min(delta * 135, 9.0);
+        var baseMotionBlur = 1.6 + scrollBlur;
+        balloonLayer.style.setProperty("--balloon-blur", baseMotionBlur.toFixed(2) + "px");
+        if (blurResetTimer) clearTimeout(blurResetTimer);
+        blurResetTimer = setTimeout(function () {
+          balloonLayer.style.setProperty("--balloon-blur", "0px");
+        }, 140);
+
+        for (var i = 0; i < balloons.length; i++) {
+          var b = balloons[i];
+          var localT = (t - b.startDelay) * b.speedMult / (1 - b.startDelay * 0.65);
+          localT = Math.max(-0.25, Math.min(1.35, localT));
+
+          var startY = vh + 60 + b.yOffset;
+          var endY = -b.h - 180;
+          var curY = startY + (endY - startY) * localT;
+          var curX = b.startX + b.driftX * localT + Math.sin(localT * Math.PI * b.swayFreq + b.phase) * b.swayAmp;
+          var rot = b.rotBase + Math.sin(localT * Math.PI * 1.4 + b.phase) * b.rotAmp;
+
+          b.el.style.transform =
+            "translate3d(" + curX.toFixed(1) + "px, " + curY.toFixed(1) + "px, 0) rotate(" + rot.toFixed(1) + "deg)";
+        }
+      }
+
+      // Pastikan semua foto awalnya abu-abu (hitam-putih)
+      photos.forEach(function (p) {
+        p.classList.remove("is-colored");
+      });
+
+      initBalloons();
+      window.addEventListener("scroll", updateBalloonsAndPhotos, { passive: true });
+      window.addEventListener("resize", function () {
+        initBalloons();
+        updateBalloonsAndPhotos();
+      });
+      updateBalloonsAndPhotos();
+    })();
+  </script>
+</body>
+</html>

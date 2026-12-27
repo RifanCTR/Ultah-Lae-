@@ -1,0 +1,536 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0a0c10;
+  color: #f5f5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.desk {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(40, 48, 72, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 80%, rgba(30, 24, 40, 0.5) 0%, transparent 50%),
+    linear-gradient(160deg, #0c0e14 0%, #080a0e 50%, #050608 100%);
+  z-index: 0;
+}
+
+/* ===== Phone frame (desktop only) ===== */
+.phone {
+  position: relative;
+  z-index: 2;
+  width: min(88vw, 340px);
+  aspect-ratio: 9 / 19.5;
+  max-height: min(92dvh, 720px);
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.65));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease, opacity 0.4s ease;
+  will-change: transform, filter, opacity;
+}
+
+.phone.is-opening {
+  transform: scale(1.03);
+  filter: drop-shadow(0 32px 70px rgba(0, 0, 0, 0.7)) brightness(1.12);
+}
+
+.phone.is-fading {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.phone-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  background: #1a1b1f;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 0 2px #2a2c32,
+    inset 0 0 0 3px #0e0f12,
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.phone-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  pointer-events: none;
+  z-index: 5;
+}
+.phone-side--left { left: -3px; }
+.phone-side--right { right: -3px; }
+
+.side-btn {
+  position: absolute;
+  left: 0;
+  width: 3px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(90deg, #3a3c42, #1e2024);
+  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.4);
+}
+.phone-side--right .side-btn {
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(90deg, #1e2024, #3a3c42);
+}
+
+.side-btn--mute { top: 18%; height: 22px; }
+.side-btn--vol-up { top: 28%; height: 36px; }
+.side-btn--vol-down { top: 36%; height: 36px; }
+.side-btn--power { top: 30%; height: 56px; }
+
+/* Wallpaper */
+.lock-wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(90, 110, 160, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(60, 40, 80, 0.4) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 60%, rgba(40, 70, 100, 0.3) 0%, transparent 40%),
+    linear-gradient(180deg, #1a2238 0%, #12182a 40%, #0c101c 70%, #080b12 100%);
+  z-index: 0;
+}
+
+.lock-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 55% 12%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 72% 35%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 88% 22%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 40% 58%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 65% 70%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 18% 78%, rgba(255, 255, 255, 0.35), transparent);
+  opacity: 0.7;
+  animation: starTwinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 0.85; }
+}
+
+.lock-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.45) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Status bar */
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px 0;
+  height: 44px;
+}
+
+.status-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sig {
+  width: 16px;
+  height: 10px;
+  background:
+    linear-gradient(to top, currentColor 0 30%, transparent 30%) 0 100% / 3px 100%,
+    linear-gradient(to top, currentColor 0 50%, transparent 50%) 4.5px 100% / 3px 100%,
+    linear-gradient(to top, currentColor 0 75%, transparent 75%) 9px 100% / 3px 100%,
+    linear-gradient(to top, currentColor 0 100%) 13.5px 100% / 3px 100%;
+  background-repeat: no-repeat;
+  color: #f5f5f7;
+  opacity: 0.95;
+}
+
+.wifi {
+  width: 14px;
+  height: 10px;
+  border: 2px solid transparent;
+  border-top-color: #f5f5f7;
+  border-radius: 50%;
+  position: relative;
+  opacity: 0.95;
+}
+.wifi::before,
+.wifi::after {
+  content: "";
+  position: absolute;
+  border: 2px solid transparent;
+  border-top-color: #f5f5f7;
+  border-radius: 50%;
+}
+.wifi::before {
+  width: 8px;
+  height: 8px;
+  top: 2px;
+  left: 1px;
+}
+.wifi::after {
+  width: 3px;
+  height: 3px;
+  top: 5px;
+  left: 3.5px;
+  background: #f5f5f7;
+  border: none;
+  border-radius: 50%;
+}
+
+.batt {
+  width: 22px;
+  height: 10px;
+  border: 1.5px solid rgba(245, 245, 247, 0.7);
+  border-radius: 3px;
+  position: relative;
+  padding: 1.5px;
+}
+.batt::after {
+  content: "";
+  position: absolute;
+  right: -3.5px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  background: rgba(245, 245, 247, 0.7);
+  border-radius: 0 1px 1px 0;
+}
+.batt i {
+  display: block;
+  height: 100%;
+  width: 70%;
+  background: #f5f5f7;
+  border-radius: 1px;
+}
+
+/* Lock clock */
+.lock-clock {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+}
+
+.lock-date {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+  margin-bottom: 2px;
+}
+
+.lock-time {
+  font-size: clamp(3.6rem, 18vw, 4.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Notification */
+.notif {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 42%;
+  z-index: 8;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(40, 42, 52, 0.72);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  color: #f5f5f7;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  font-family: inherit;
+  transform: translateY(0) scale(1);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: notifIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+@keyframes notifIn {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notif:hover,
+.notif:active {
+  background: rgba(50, 52, 64, 0.82);
+  transform: scale(1.015);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+}
+
+.notif.is-pressed {
+  transform: scale(0.97);
+}
+
+.notif-app { flex-shrink: 0; }
+
+.notif-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #5ac8fa 0%, #007aff 100%);
+  font-size: 1.05rem;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35);
+}
+
+.notif-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+
+.notif-from {
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.notif-when {
+  font-size: 0.68rem;
+  opacity: 0.55;
+}
+
+.notif-title {
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notif-msg {
+  font-size: 0.74rem;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lock-hint {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-align: center;
+  font-size: 0.72rem;
+  opacity: 0.45;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  animation: hintPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+
+.home-bar {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34%;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  z-index: 10;
+}
+
+/* ===== Flash / silau — pelan, natural ===== */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+.flash.is-on {
+  opacity: 1;
+}
+
+.flash.is-hold {
+  opacity: 1;
+  transition: none;
+}
+
+/* ========== MOBILE: full-screen lock, no phone frame ========== */
+@media (max-width: 720px), (pointer: coarse) {
+  body {
+    display: block;
+    padding: 0;
+  }
+
+  .desk {
+    display: none;
+  }
+
+  .phone {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    height: 100vh;
+    aspect-ratio: auto;
+    max-height: none;
+    filter: none;
+    border-radius: 0;
+  }
+
+  .phone.is-opening {
+    transform: scale(1.01);
+    filter: brightness(1.08);
+  }
+
+  .phone.is-fading {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  .phone-bezel {
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .phone-screen {
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .phone-side {
+    display: none;
+  }
+
+  .status-bar {
+    padding-top: max(14px, env(safe-area-inset-top, 14px));
+    height: calc(44px + env(safe-area-inset-top, 0px));
+  }
+
+  .lock-clock {
+    top: max(16%, calc(12% + env(safe-area-inset-top, 0px)));
+  }
+
+  .lock-time {
+    font-size: clamp(4rem, 16vw, 5.2rem);
+  }
+
+  .notif {
+    left: 16px;
+    right: 16px;
+    top: 44%;
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+
+  .notif-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .lock-hint {
+    bottom: max(10%, calc(8% + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .home-bar {
+    bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    width: 36%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notif,
+  .lock-hint,
+  .lock-wallpaper::after {
+    animation: none !important;
+  }
+  .phone,
+  .flash {
+    transition: none !important;
+  }
+}
